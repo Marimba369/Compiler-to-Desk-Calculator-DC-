@@ -14,9 +14,13 @@ int yylex(); // definido no lex
 
 %}
 
-%token EOL
-%token NUM
+%union{
+  int num;
+}
 
+%token EOL
+%token NUM 
+%type <num> NUM 
 %start calc
 
 %left '+' '-'
@@ -24,26 +28,26 @@ int yylex(); // definido no lex
 
 %%
 
-calc : linhas      { puts ("calc -> linhas"); } ;
+calc : linhas     ;
 
-linhas : linha         { puts ("linhas -> linha"); }
-       | linhas linha  { puts ("linhas -> linhas linha"); };
+linhas : linha        
+       | linhas linha  ;
 
-linha : expr EOL       { puts ("linha -> expr"); }
-      | EOL            { puts ("linha -> []"); };
+linha : expr EOL       { printf("p c \n"); fflush(stdout); }
+      | EOL            ;
 
 
 expr : NUM           { printf("%d\n", $1); }
-     | expr '+' expr { printf("+ \n"); }
-     | expr '-' expr { printf("- \n"); }
-     | expr '*' expr { printf("* \n"); }
-     | expr '/' expr { printf("/ \n"); }
-     | '(' expr ')' 
+     | expr '+' expr { printf("+\n"); }
+     | expr '-' expr { printf("-\n"); }
+     | expr '*' expr { printf("*\n"); }
+     | expr '/' expr { printf("/\n"); }
+     | '(' expr ')'  
      ;
 
 %%
 
 int main (int argc, char **argv) {
-  fprintf (stderr, "help me!\n");
+  //fprintf (stderr, "help me!\n");
   yyparse();
 }

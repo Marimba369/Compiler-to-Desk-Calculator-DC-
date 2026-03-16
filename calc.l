@@ -6,7 +6,7 @@
 
 %%
 
-[0-9]+		{ return NUM; }
+[0-9]+		{ yylval.num = atoi(yytext); return NUM; }
 
 "("		return '(';
 ")"		return ')';
