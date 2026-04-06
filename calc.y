@@ -77,25 +77,25 @@ calc : linhas          ;
 linhas : linha        
        | linhas linha  ;
 
-linha : ID '=' expr EOL {
-            char *variableName = $1;
-            char registerName = findByValue(variableName);
-            
-            if( registerName == '\0' ){
-              registerName = associate(variableName); 
-            }
-            printf("s%c\n", registerName);
-        }
-       | ID EOL {
-            char registerName = findByValue($1);
+      linha : ID '=' expr EOL {
+                          char *variableName = $1;
+                          char registerName = findByValue(variableName);
+                            
+                          if( registerName == '\0' ){
+                            registerName = associate(variableName); 
+                          }
+                          printf("s%c\n", registerName);
+                       }
+      | ID EOL         {
+                          char registerName = findByValue($1);
 
-            if ( registerName == '\0' ){
-              printf("0\n");   
-            }
-            else{
-              printf("l%c p\n", registerName);
-            } 
-        }
+                          if ( registerName == '\0' ){
+                            printf("0\n");   
+                          }
+                          else{
+                            printf("l%c p\n", registerName);
+                          } 
+                       }
       | expr EOL       { printf("p \n"); fflush(stdout); }
       | EOL            { printf("\n"); }
 
