@@ -15,6 +15,9 @@ $(PROG).tab.c $(PROG).tab.h: $(PROG).y
 lex.yy.c: $(PROG).l
 	flex $<
 
-$(PROG): $(PROG).tab.o lex.yy.o
-	gcc -o $@ $(PROG).tab.o lex.yy.o -ll
+hash.o: hash.c hash.h
+	gcc -c hash.c
+
+$(PROG): $(PROG).tab.o lex.yy.o hash.o
+	gcc -o $@ $(PROG).tab.o lex.yy.o hash.o -ll
 	chmod +x $@
