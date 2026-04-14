@@ -86,19 +86,11 @@ linhas : linha
                           }
                           printf("s%c\n", registerName);
                        }
-      | ID EOL         {
-                          char registerName = findByValue($1);
-
-                          if ( registerName == '\0' ){
-                            printf("0\n");   
-                          }
-                          else{
-                            printf("l%c p\n", registerName);
-                          } 
+      | expr EOL       {
+                          printf("p \n"); fflush(stdout);
                        }
-      | expr EOL       { printf("p \n"); fflush(stdout); }
       | EOL            { printf("\n"); }
-
+      
 
 expr : NUM           { printf(" %d ", $1); }
      | ID            { 
